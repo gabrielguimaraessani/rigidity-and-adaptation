@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr,hyperref}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{15324A}
+\definecolor{teal}{HTML}{006E66}
+\definecolor{muted}{HTML}{466276}
+\definecolor{light}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdftitle={Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers},unicode=true,pdfauthor={Gabriel Magalh\~aes Nunes Guimar\~aes},pdfsubject={Preprint, version 1.0.0, 29 December 2026. Licensed under CC BY 4.0.},pdfkeywords={adaptive measurements, rational classifiers, decision trees, algebraic rigidity}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}Exact classification by rational comparisons}
+\fancyhead[R]{\sffamily\small\color{teal}Preprint v1.0.0\quad/\quad 29 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\quad/\quad Preprint, version 1.0.0}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 4pt}
+\newcommand{\pagehead}[2]{\clearpage{\color{teal}\sffamily\bfseries\small #1}\par\vspace{1pt}{\color{navy}\sffamily\bfseries\fontsize{18}{21}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{2pt}{\color{teal}\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dg}{\deg}
+\begin{document}
+\pagehead{PREPRINT \quad / \quad VERSION 1.0.0}{Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers}
+{\large Gabriel Magalh\~aes Nunes Guimar\~aes}\quad
+{\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233}}
+
+\subt{Abstract}
+An exact classifier can be inexpensive to observe and expensive to represent in a restricted comparison language. We study signs of sums of univariate rational functions of affine forms on an open ball. A separation argument for complex poles gives an exact worst-case rank for adaptive affine queries. For a second model, a finite comparison tree, we classify tests whose cleared numerator contains the decision polynomial. The argument uses independence of triples, connectivity of pole intersections and, for a zero constant term, a condition at infinity. The classification permits arbitrarily wide tests with polynomial parts. An explicit family has adaptive rank three and requires a test with $n$ rational directions for arbitrarily large $n$.
+
+\boxtext{\textbf{Example.} For 128 profiles on three real coordinates, the smallest worst-case rank of adaptive affine queries is three. If each comparison is a polynomial of degree below 510 plus a finite sum of proper rational profiles, some test in every exact tree must be proportional to the full contrast. A polynomial alone of degree 510 suffices.}
+
+\includegraphics[width=\linewidth]{costs.pdf}
+{\small\color{muted}Figure 1. A. The explicit family of Section 7, with polynomial degree below its cutoff. B. A line segment witnessing the rank bound, with 128 distinct positive arguments. The plotted scores are illustrations. Both endpoint signs follow from rational inequalities.}
+
+\subt{Scope}
+All claims concern exact decisions at strict winners, with real inputs and real arithmetic. An affine query reveals a scalar value. A sign test branches on one comparison. Their costs answer different questions. Neither cost directly measures running time. Section 8 distinguishes the new arguments from previously released evidence.
+
+\pagehead{01 \quad / \quad SETTING}{Two ways to measure an exact decision}
+Write $x\in\R^q$ and consider a score difference
+\[
+ g(x)=d+\sum_{i=1}^n f_i(t_i),\qquad t_i=a_i^\top x+b_i,\qquad f_i=Q_i/D_i.
+\]
+Assume real coefficients and nonparallel nonzero directions. Each profile is nonzero, strictly proper and reduced. Each $D_i$ is monic and has no real root. In particular $D=\prod_iD_i(t_i)$ is positive on $\R^q$. Put $P=Dg$, $k=\rank[a_1,\ldots,a_n]$, and
+\[
+ M=\sum_i\deg D_i,\qquad r_i=\deg D_i-\deg Q_i,\qquad
+ c_i=\lim_{t\to\infty}t^{r_i}f_i(t),\qquad r=\min_i r_i.
+\]
+A \emph{switch} is an open ball on which both signs occur. The binary objective is to agree with each strict sign there. In a multiclass problem the same local requirement applies when the two compared scores strictly dominate every other score throughout the ball.
+
+\subt{Adaptive information}
+An algorithm asks scalar affine questions about $x$. Each question, termination decision and final answer may depend on all previous real answers. Every path terminates. The cost at $x$ is the rank of the queried linear parts. We minimize the supremum of this cost over inputs. An arbitrary deterministic decoder is allowed.
+
+\textbf{Theorem 1.} If $P$ has no real affine linear factor and a switch exists, the optimal worst-case cost on that switch is $k$. The same conclusion holds if the switch contains a smaller switch with no cross-profile pole coincidences as defined in Section 2.
+
+\subt{Finite comparison trees}
+Each internal node uses the sign of a fixed function of the original input. Different nodes may use different functions. Leaves have fixed labels. Tests are of the form
+\[
+ h=R(x)+\sum_{v\in S}h_v(v^\top x),\qquad
+ B=\prod_{v\in S}B_v(v^\top x),\qquad H=Bh,
+\]
+where $R$ is a real polynomial and the $h_v$ are proper profiles as above with denominators $B_v$. Absorb offsets and scalings into the profiles, move polynomial terms to $R$, combine parallel profiles and delete zeros. The width $m=|S|$ counts distinct direction lines after these operations. The degree constraint applies to the resulting polynomial.
+
+\textbf{Relation to earlier work.} The earlier result \cite{previous} uses independence of every four directions for irreducibility, and of every five for a width lower bound. It derives proportionality when all tests have width at most $n$. Sections 3--6 remove this width ceiling under a different set of sufficient conditions. The zero-bias assumptions change, so the statements are not nested. Functional identification as studied in \cite{affine} requires a specified function. Here the hypothesis is local agreement of signs.
+
+\pagehead{02 \quad / \quad ADAPTIVE QUERIES}{A separated switch forces full rank}
+\subt{A switch away from possible coincidences}
+For each complex pole $p$ of $f_i$ put
+\[
+ \eta_{i,p}(x)=\frac{\operatorname{Re}p-t_i(x)}{\operatorname{Im}p}.
+\]
+Call a ball separated if $\eta_{i,p}(x)\ne\eta_{j,p'}(x)$ throughout it for all $i\ne j$ and all indexed poles. The excluded equations define finitely many real affine hyperplanes by nonparallelism. With only the poles $\pm\ii$, separation says the absolute arguments are pairwise distinct.
+
+If $P$ has no real linear factor of affine type, a separated switch exists inside every switch. To see this, let $T$ be the product of defining forms of the excluded hyperplanes, or one for an empty list. Join two opposite strict signs by a segment and translate slightly in the transverse coordinates $z$, retaining strict endpoints inside the ball. Use $s$ along the segment. Coprimality of $P,T$ gives a polynomial identity $AP+BT=C(z)\ne0$ by the Euclidean algorithm over $\R(z)$ and clearing denominators. Indeed a common factor of positive $s$-degree would lift by Gauss's lemma. Choose a small real translation with $C(z)\ne0$. Along that segment a sign-changing zero of $P$ exists and avoids $T=0$. A small ball there is the desired separated switch.
+
+\subt{Lines contained in the boundary}
+Suppose $g$ vanishes along a nontrivial segment through $x$ in a separated ball with direction $w$. The restriction vanishes identically as a rational function. When $\sigma_i=a_i^\top w\ne0$, a pole $p$ yields the line-parameter pole $(p-t_i(x))/\sigma_i$. Its real-to-imaginary ratio is $\eta_{i,p}(x)$. A different index cannot cancel this pole, so $a_i^\top w=0$ for every $i$. The argument persists on every affine slice, allowing some arguments to become constant.
+
+\subt{Proof of Theorem 1}
+On the current slice let the restricted directions have rank $l$. Induct on a target $1\le j\le l$. With both strict signs still present some informative query is necessary, establishing $j=1$. When $j\ge2$, consider the first informative linear part $u$. Earlier queries are constant there. The two open strict-sign regions project to nonempty open subsets of the interval of answers to $u$. They cover this interval. A missing answer would give a whole hyperplane slice of zeros. The preceding line argument would then put a codimension-one space in a kernel of codimension $l\ge2$.
+
+By connectedness the two projections overlap. Fix an answer in the overlap. The slice remains an open ball in its affine hull, both signs persist and the restricted rank drops by at most one. Apply induction at target $j-1$. Rank on lifting the remaining queries is their restricted rank plus one including $u$. Starting at $j=k$ yields the lower bound. Observing a basis of the original directions recovers every argument and gives equality. \hfill$\square$
+
+\pagehead{03 \quad / \quad STRUCTURAL ASSUMPTIONS}{A graph on the complex pole intersections}
+Assume $n\ge3$ and every three directions are linearly independent. An indexed pole $(i,p)$ gives the complex hyperplane $L_{i,p}=\{t_i=p\}$. Call three indexed poles with distinct indices \emph{clean} if the intersection of their hyperplanes contains a point on no other pole hyperplane. Make each unordered pair from distinct indices a vertex. For every clean triple connect its three constituent vertices to each other.
+
+\textbf{Incidence assumption.} The graph is connected. A sufficient condition is that every triple with distinct indices be clean. In that case changing one indexed pole at a time preserves the opposite pair in a triangle, and any two index triples can be linked by successive single-index replacements. Independence of every four directions suffices for cleanliness. For fixed three-wise independent directions, generic real offsets also suffice. Containment of a triple intersection in a fourth hyperplane requires a dependence among the four directions and the same relation among the four numbers $p_i-b_i$. Taking real parts excludes at most a proper affine hyperplane of offsets per dependent choice. Finitely many proper affine subspaces cannot cover a triple intersection.
+
+\subt{Conditions at infinity}
+For $d\ne0$ no additional hypothesis is imposed. If $d=0$ require at least one of the following for the rational comparison conclusion.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item The minimum $r$ is even, and all $c_i$ at this minimum have the same sign.
+\item Exactly one profile attains the minimum, of either parity.
+\item $r=1$. Write $I=\{i:r_i=1\}$ and $u_i=a_i/c_i$ for $i\in I$. Among the lines $\R(u_i+u_j)$ with distinct $i,j\in I$, at most one admits a partition of $I$ into pairs whose vectors sum to zero modulo the line.
+\end{enumerate}
+The third condition holds automatically for odd $|I|$ or for $\sum_{i\in I}u_i\ne0$, since the sum belongs to every admissible line.
+
+\subt{Theorem 2}
+Under the incidence assumption and independence of triples, $P$ is irreducible over $\C$ and has degree $N=M$ for $d\ne0$ and $N=M-r$ for $d=0$. In particular $N>1$, so Theorem 1 applies at every switch. Every exact finite sign tree on a switch has a nonzero test with $P\mid H$.
+
+With the conditions at infinity, every nonzero test with $P\mid H$ is either a polynomial multiple of $P$, or has precisely the $n$ teacher directions and
+\[
+                   h=\lambda g+PK,\qquad \lambda\in\R\setminus\{0\},\quad K\in\R[x].
+\]
+In the latter case its proper profiles in the coordinates $t_i$ equal $\lambda f_i$. Thus, with $\deg R<N$ at every node, at least one test equals $\lambda g$. No width bound is imposed on any test.
+
+\pagehead{04 \quad / \quad PROOF OF THEOREM 2}{Irreducibility and the boundary factor}
+\subt{Local initial form}
+At a clean point take the three centered pole equations as coordinates $u,v,w$, with pole orders $a,b,c$. Give them weights $J/a,J/b,J/c$ where $J=\operatorname{lcm}(a,b,c)$, and assign the remaining centered coordinates arbitrary positive integer weights. The lowest weighted part of $P$ is
+\[
+ A v^b w^c + B_0 u^a w^c + C u^a v^b,\qquad A B_0 C\ne0 .
+\]
+The three constants are nonzero by reduction and cleanliness. Inverting the variables in the Laurent ring and removing a monomial unit gives $Au^a+B_0v^b+Cw^c$. The binomial $B_0v^b+Cw^c$ is square-free since its partial derivatives are relatively prime. Eisenstein in $u$ at any irreducible factor of that binomial proves irreducibility. Neither trinomial contains a variable factor, so passage through the Laurent ring preserves this conclusion. Lowest forms multiply, hence exactly one irreducible factor of $P$ vanishes at the point, with multiplicity one.
+
+\subt{Propagation}
+Every pair intersection lies in $P=0$ and has a polynomial coordinate ring without zero divisors. One factor therefore vanishes on that entire intersection. The three pairs of each clean triple must share the same factor by local uniqueness. Connectivity yields $P=UW$ with a single irreducible factor $U$ covering every pair. On $L_{i,p}$,
+\[
+                      P=Q_i(p)\prod_{j\ne i}D_j(t_j).
+\]
+If $W$ restricted there were nonconstant, it would contain a restricted pole factor and vanish along a pair, contradicting uniqueness at a clean point for that pair. The restriction is a nonzero constant.
+
+Take generic $y\in\ker a_i^\top$ killing no other direction. In $P(z+sy)$ the leading coefficient in $s$ is a nonzero constant times $dD_i(t_i(z))+Q_i(t_i(z))$. It stays nonzero on $L_{i,p}$. If $W(z+sy)$ had positive $s$-degree its leading coefficient would vanish there, impossible by multiplication. Thus $W$ is invariant along each such kernel. Two distinct kernels span the space, so $W$ is constant.
+
+\subt{Degree and signs}
+At generic ray infinity $g$ tends to $d$. For $d=0$ the leading coefficient at order $-r$ is $\sum_{r_i=r}c_i/(a_i^\top x)^r$, nonzero by its distinct pole hyperplanes. This proves the degree formula. Each $D_i$ has degree at least two, so $N>1$.
+
+Remove identically zero tests by following their zero branches. Multiply the remaining numerators to form $T$. If $P\nmid T$, the translated-segment argument in Section 2 gives a sign-changing zero avoiding $T=0$. All test signs are then locally constant, impossible. Irreducibility forces $P$ to divide a nonzero test numerator. In a polynomial tree the least possible maximum degree is therefore $N$, attained by the test $P$.
+
+\pagehead{05 \quad / \quad PROOF OF THEOREM 2}{An obstruction to splitting into affine factors}
+Consider $F=e+\sum_{i=1}^s F_i(\ell_i)$ on a complex space of dimension at least two. The $s\ge2$ linear forms are real and pairwise nonproportional. The $F_i$ are nonzero strictly proper rational functions, possibly with complex coefficients and shifts. Each has at least two distinct poles. Say $F$ \emph{splits} if it is a nonzero constant times a quotient of products of affine forms with real linear parts, allowing complex offsets.
+
+\subt{A cancellation lemma}
+Take nonzero complex constants $C_i$, distinct real $p_1<\cdots<p_s$ and a positive integer $a$. Suppose
+\[
+ \sum_{i<j}\frac{C_iC_j}{(t-p_i)^a(t-p_j)^a}=0.                     \tag{1}
+\]
+This is impossible if $a\ge2$. For $a=1$ it is impossible if the derivatives of the regular sums below also vanish at their respective points.
+
+Indeed, cancellation of poles gives
+\[
+             \sum_{j\ne i}\frac{C_j}{(t-p_j)^a}=O((t-p_i)^a).        \tag{2}
+\]
+These conditions and the additional derivative condition are real linear in the coefficients. Multiply by a common phase and take real parts, retaining all coefficients nonzero by avoiding finitely many phases. For the resulting real $e_i$, (1) follows again since (2) removes every pole and the sum tends to zero at infinity. Thus
+\[
+       \left(\sum_i\frac{e_i}{(t-p_i)^a}\right)^2
+                  =\sum_i\frac{e_i^2}{(t-p_i)^{2a}}>0
+\]
+at every real point off the poles. For even $a$, signs at the ends of consecutive intervals require all $e_i$ to have the same sign, contradicting (2). For odd $a$ they alternate. Differentiating the regular sums at their respective poles, dividing out $-a$, multiplying by $\operatorname{sgn}e_i$ and summing gives
+\[
+     0=\sum_j |e_j|\sum_{i\ne j}\frac{(-1)^{i-j}}{|p_i-p_j|^{a+1}}<0 .
+\]
+On each nonempty side of $p_j$ the inner terms start negative and alternate with decreasing magnitudes. This proves the lemma. The extra condition at $a=1$ matters since $1/x,1/y,-1/(x+y)$ have zero pair sum.
+
+\subt{Nonzero constant}
+Suppose $F$ splits with $e\ne0$. Group factors by direction. The leading homogeneous ratio at infinity is the constant $e$, so each group has equal numerator and denominator degree. Normalize each to tend to one. Along a translated generic ray annihilating only its own direction, all other groups tend to one. Thus the directional factor must equal $1+F_i/e$ for a listed direction and one otherwise. Consequently
+\[
+                    1+\sum_i F_i/e=\prod_i(1+F_i/e).                 \tag{3}
+\]
+
+\pagehead{05 \quad / \quad SPLITTING, CONTINUED}{The order-one case and zero constant}
+For a generic real two-dimensional slice we can write each $\ell_i=x-p_i y$ after absorbing a real slope into its profile. The $p_i$ are real and distinct. This follows by avoiding the finitely many zero slopes and zero determinants of pairs. Retain any additional directions of the split expression in this choice as well.
+
+Let $a$ be the minimum decay order of the profiles at infinity. If unique, the first mixed homogeneous term on the right of (3) is the leading fraction of the unique minimum times the sum of those of the next order, up to a nonzero constant. Distinct pole lines prevent this sum from vanishing. If several profiles attain $a$, the mixed coefficient at order $-2a$ restricted to $(x,y)=(t,1)$ must satisfy (1), leaving only $a=1$.
+
+Write $T_i(z)=1+F_i(z)/e=1+C_i/z+O(z^{-2})$, allowing zero coefficients for faster profiles. At any pole $u$ of $T_i$, divide (3) by $T_i$ and restrict to $x=p_i y+u$. The other arguments are generically regular, so
+\[
+                    \prod_{j\ne i}T_j((p_i-p_j)y+u)=1.
+\]
+The coefficient of $y^{-2}$ is $K_i-u\sum_{j\ne i}C_j/(p_i-p_j)^2$, with $K_i$ independent of $u$. Two distinct poles force the sum to vanish. This gives exactly the extra derivative condition for (1) among profiles with nonzero $C_i$. Thus $F$ cannot split when $e\ne0$.
+
+\subt{Zero constant}
+Now take $e=0$ and suppose $F$ splits. Its total degree difference, numerator minus denominator, is $-a$ because leading fractions with distinct directions cannot cancel identically. Along a translated ray annihilating only $\ell_i$, the limit is generically finite and nonzero, equal to $F_i$ at the fixed argument. All other groups together have degree difference zero. Thus the group in direction $\ell_i$ has degree difference $-a$ and is proportional to $F_i$, since the other groups tend jointly to a constant independent of the fixed argument. Each profile has decay order $a$. There are no poles in additional directions, hence
+\[
+                  \sum_i F_i(\ell_i)= W\prod_i F_i(\ell_i),          \tag{4}
+\]
+where $W$ is a polynomial of degree $(s-1)a>0$ split exclusively in additional directions. This is impossible if only listed directions are allowed, or if the leading homogeneous sum is nowhere zero off the listed real hyperplanes. An additional linear part would supply a zero there.
+
+When $a=1$ and the leading coefficients $C_i$ of $F_i$ are real, each profile has a finite zero since its reduced denominator has degree at least two. Restrict (4) to $x=p_i y+u$ with $F_i(u)=0$. The $y^{-1}$ coefficient of the remaining sum gives $\sum_{j\ne i}C_j/(p_i-p_j)=0$. Thus (2) holds with $a=1$, giving (1) by pole removal. The square identity implies that the leading sum never vanishes at any real $(t,1)$ off the poles. The top part of $W$ supplies such a zero, a contradiction.
+
+\pagehead{06 \quad / \quad PROOF OF THEOREM 2}{Recovering every pole}
+Assume $m>0$ and $P\mid H$. On any pole plane $L=\{v^\top x=\tau\}$ of a candidate profile, $H$ restricts to a nonzero constant times all other candidate denominators. These are nonconstant on $L$ by merging parallel profiles. Consequently $P|_L$ divides a nonzero product of affine forms. Parametrize $L$ from a complex base point using a real basis of $\ker v^\top$. The linear parts stay real. If $D|_L$ is not identically zero, $g|_L$ must split in the sense of Section 5.
+
+\subt{Excluding new directions}
+Suppose $v$ is a new direction. Each teacher argument is nonconstant on $L$. Group proportional projected directions. There can be at most two members per group, since three would span at most a plane before projection. There are at least two groups.
+
+In a double group $t_j=\lambda t_i+\rho$ on $L$, with $a_j-\lambda a_i=\mu v$ for real $\lambda\mu\ne0$. Then $\rho=b_j-\lambda b_i+\mu\tau$ is nonreal. The original distinct pole sets have real arithmetic means by conjugation. In the common coordinate the sets have different means, and each has even cardinality. Their symmetric difference therefore contains at least two elements. Both survive in the sum. The grouped profiles remain strictly proper and satisfy the pole hypothesis of Section 5.
+
+For $d\ne0$ the nonzero-constant obstruction applies. For $d=0$ and a unique minimum, the leading homogeneous term at that order is a single nonzero fraction. At an even minimum with common sign the leading terms cannot cancel at any real point away from the projected hyperplanes. In either case (4) is impossible.
+
+For the third condition at infinity, each order-one contribution has leading form $1/(u_i^\top z)$ with $z\in\ker v^\top$. The coefficients are real after translation. Unless all these contributions cancel, the order-one obstruction applies. Complete cancellation requires opposite pairs modulo $\R v$, since each group has at most two members. The finite test therefore leaves at most one new direction in the entire candidate. Restricting to its pole plane, all other candidate directions would be teacher directions. Thus the split expression could use only the listed projected directions, which (4) excludes. No new direction remains.
+
+\subt{Recovering the pole sets}
+Recenter the surviving profiles in coordinates $t_i$. At a candidate pole $t_i=\tau$ absent from the teacher profile, the other teacher directions project to pairwise nonparallel directions by independence of triples. The constant is $d+f_i(\tau)$. A nonzero constant is impossible by (3) and its consequences, and a zero constant is impossible by (4) with only listed directions. At a matched pole $t_i=p$ divisibility gives
+\[
+                \prod_{j\ne i}D_j(t_j)\ \Big|\ \prod_{j\ne i}B_j(t_j)
+                \qquad\text{on }t_i=p,
+\]
+taking an absent $B_j$ as one. Projected directions are pairwise nonparallel, so $D_j\mid B_j$ for every $j\ne i$. Repeating at a second index recovers $D_i\mid B_i$.
+
+\pagehead{06 \quad / \quad RECOVERY, CONTINUED}{Pole orders and the exact quotient}
+\subt{Equality of multiplicities}
+At a clean point use Section 4's centered coordinates and weights. Write $a',b',c'$ for the candidate pole orders there. In the initial form of $H$, omitting a denominator factor removes its weight. Thus exactly the terms omitting an index of maximal ratio among $a'/a,b'/b,c'/c$ survive. Their monomials are distinct and the polynomial term has higher weight. Multiplication of initial forms, followed by Laurent inversion, gives
+\[
+ Au^a+B_0v^b+Cw^c\ \Big|\ A'u^{a'}+B'v^{b'}+C'w^{c'} .
+\]
+A coefficient on the right is understood as zero for an omitted term. In fact none vanishes. If one variable were missing we could choose the other two generically in the complex torus so that the right side is nonzero and then solve the left equation for the missing variable.
+
+On a regular torus patch of the zero set solve for $w$ as a function of $u,v$. Differentiate the vanishing right side with respect to each free coordinate. Substitution from the left equation gives
+\[
+ \frac{a'A'}{aA}u^{a'-a}
+     =\frac{b'B'}{bB_0}v^{b'-b}
+     =\frac{c'C'}{cC}w^{c'-c}.
+\]
+The first two variables vary independently and the third varies as well. All exponents in these ratios must vanish. Connectivity puts every pair in some clean triple and hence covers each pole. With monic normalization in the common coordinates, $B=D$.
+
+\subt{Removing polynomial freedom}
+Write $H=LP$, so $h=Lg$ with polynomial $L$. On every pole plane $L$ restricts to a nonzero constant by the numerator restriction formulas. Planes of different indices intersect and identify these constants, and conjugation gives a single real $\lambda\ne0$.
+
+Near a generic point of $t_i=p$ of order $a$, multiply numerator and denominator of $h/g$ by $(t_i-p)^a$. Through degree $a-1$ in $t_i-p$, the Taylor coefficients are those of the univariate ratio $h_i(t_i)/f_i(t_i)$ because the other terms are regular. Polynomiality of $L$ makes these coefficients constant on the whole plane. Use coordinates including $t_i$ and $t_j$ for another index. Holding $t_j$ at one of its poles forces every positive degree coefficient below $a$ to vanish since there $L=\lambda$. Thus $D\mid L-\lambda$ and $h=\lambda g+PK$.
+
+A sum of strictly proper profiles in distinct directions cannot be polynomial unless every term vanishes, by inspecting its own pole planes. The proper profiles must therefore be $\lambda f_i$. The case $m=0$ is immediate. With $\deg R<N$ the polynomial possibility is excluded for a nonzero test and $R=\lambda d+PK$ forces $K=0$. The cutoff is strict since $P$ alone works and $g+P=(1+D)g$ also preserves the sign. This proves Theorem 2. \hfill$\square$
+
+\pagehead{07 \quad / \quad EXAMPLES}{Three coordinates and unbounded rational width}
+For $n\ge3$, $0\le j<n$, take $s_j=2nj^2+j$, $a_j=(1,s_j,s_j^2)$, zero offsets and
+\[
+             g(x)=\sum_{j=0}^{n-1}\frac{(a_j^\top x)^2-1}
+                                              {(1+(a_j^\top x)^2)^2}.
+\]
+Every triple is independent by the Vandermonde determinant. All pole planes of positive imaginary sign pass through $(\ii,0,0)$ and the conjugates meet as well. When $n\ge4$ this violates the requirement that every triple be clean.
+
+\subt{Why connectivity still holds}
+Every mixed-sign triple is clean. Otherwise a nonconstant quadratic of degree at most two would take values $\pm\ii$ at four nodes, each sign occurring twice. The two pairs would have equal node sums by the quadratic root formula. But $s_i+s_j$ determines $i+j$ by reduction modulo $2n$, then $i^2+j^2$, then the unordered pair. Four distinct nodes are impossible.
+
+For three fixed indices the six mixed-sign choices form a cycle under one-sign changes, by removing two opposite vertices from a cube. Neighbors share a signed pair, and every signed pair occurs. Replacing indices one at a time connects the index triples through common pairs. The incidence graph is connected.
+
+\subt{Exact costs}
+Here $M=4n$, $r=2$ and every leading coefficient is positive. The signs at $0$ and $2e_1$ are opposite since $g(0)=-n$ and $g(2e_1)=3n/25$. On the ball of radius three centered at zero, Theorem 2 yields degree $4n-2$ and forces a proportional comparison below that cutoff. The least possible maximum width is exactly $n$, attained by $g$. Theorem 1 yields adaptive rank three.
+
+For a direct check of separation put $x=(u,1/(8s_{n-1}),0)$ with $1/2\le u\le3/2$. All arguments $u+s_j/(8s_{n-1})$ are positive and distinct. Every summand is negative at the left endpoint and positive at the right. An interior sign-changing zero has a separated neighborhood. The check works for every $n$ and provides the plotted segment in Figure 1.
+
+\subt{A limitation at zero bias}
+Mixed signs can invalidate the splitting obstruction. For
+\[
+          g=\frac{1}{1+x^2}+\frac{1}{1+y^2}-\frac{1}{2(1+z^2)}
+\]
+restrict to $x-y=2\ii$, put $u=x-\ii=y+\ii$ and clear denominators as in Section 1. Then $2P=u^2(2z-u)(2z+u)$ on this plane. The first two denominators sum to $2u^2$ and multiply to $u^2(u^2+4)$. This gives genuine splitting but supplies no global candidate with $P\mid H$. The unrestricted zero-bias classification remains open.
+
+\pagehead{08 \quad / \quad REPRODUCIBLE EVIDENCE}{Scope of the finite checks}
+\subt{Geometric tests}
+For families other than Z2 set $a_j=(1,j,j^2)$, $b_j=j^3/(16n^3)$, $0\le j<n$. In B1 append one coordinate equal to one only on the last row. Write $q(t)=1+t^2$. With $n=3,4,5,6,8,12,16,32,64,128$, omitting $n<6$ for B1, this gives 77 examples including Z2.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule Family & Profile & $d$ & $\deg P$\\\midrule
+A2 & $1/q$ & $-n/2$ & $2n$\\
+A3 & $(1+t)/q^2$ & $-n/2$ & $4n$\\
+A12 & $(1+t)/q$ for $j<2$, then $1/q$ & $-3n/4$ & $2n$\\
+C1 & $(t-1)/q$ & 0 & $2n-1$\\
+C24 & $(t^2-1)/q^2$ for $j=0$, then $(t^2-1)/q^3$ & 0 & $6n-4$\\
+C2 & $(t^2-1)/q^2$ & 0 & $4n-2$\\
+Z2 & Section 7 & 0 & $4n-2$\\
+B1 & $(1+t)/q$ & $-3n/4$ & $2n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the cubic offsets, four base pole equations would make a cubic with nonzero leading coefficient vanish at four nodes after taking real parts. In B1 any quadruple involving the last row is independent, which precludes containment of a triple intersection in the fourth plane. C1 passes the finite test since the first coordinate of the sum of its normalized directions is $n$.
+
+The integer checker tests triple independence, pole incidence, profiles, degrees of the unreduced cleared numerator on the first axis, and opposite signs. It also tests the mixed-sign example. At $n=128$ the Z2 check covers $2{,}048{,}256$ mixed clean triples and a connected graph of $32{,}512$ signed pairs. The lower bounds follow from the proofs. The checker does not enumerate trees.
+
+\subt{Adaptive rank in a previously released collection}
+We replay the 20 frozen 64-input models in \cite{previous} on clipped coordinate boxes about 1,797 normalized Digits images \cite{digits}. The box is known before querying. All 478 mixed boxes have a separated switch. The rank of the complete input map gives the matching upper bound. Only 37 distinct image indices occur among those mixed cases.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule Radius & Rank 0 & Rank 32 & Rank 48 & Rank 64 & Cases\\\midrule
+$1/128$ & 35,811 & 28 & 25 & 76 & 35,940\\
+$1/64$ & 35,591 & 84 & 72 & 193 & 35,940\\
+\textbf{Both} & 71,402 & 112 & 97 & 269 & 71,880\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts and their verification code were already public in the supplement to \cite{previous}. The overlap across models and radii precludes interpreting this table as an independent sample of deployment costs.
+
+\pagehead{08 \quad / \quad VERIFICATION AND LIMITS}{What the computation establishes}
+\subt{The reference model}
+For each stored model the ten scores use
+\[
+        F(x)=hV+d,\qquad h_j=\frac{Q_j(t_j)}{(1+t_j^2)^4},
+        \qquad t=(xW+b)/2,\qquad \deg Q_j\le7.
+\]
+Stored binary32 coefficients are interpreted as exact dyadic numbers. For a normalized image $z$ and radius $\epsilon$, the domain is $[0,1]^{64}\cap\{\|x-z\|_\infty\le\epsilon\}$. Identification of the box itself has no cost in this problem.
+
+The inherited check for a constant label uses affine lower bounds on score margins and subsequent monotonicity tests. It relies on its stated binary64 allowance. Three remaining constant cases at radius $1/64$ use subdivision. The error model and derivative bounds are documented in the included verification notes.
+
+For mixed boxes a floating bisection proposes a short interior segment. A separate integer calculation verifies opposite winners at its endpoints, strict separation from the remaining scores along the segment and positive gaps among the absolute hidden arguments. A sign-changing zero then has a smaller separated switch. The output weights of the two winning scores differ at every unit, and each numerator is nonzero modulo $1+t^2$. Hence every hidden direction contributes a genuine pole pair to the contrast. The input matrix has maximal rank by a nonvanishing minor over a prime field after dyadic scaling. The rank proof needs only the separated-switch case of Theorem 1.
+
+\subt{Interpretation}
+The synthetic family addresses representation in a prescribed tree language. The Digits table concerns exact scalar observations with unrestricted decoding. It supplies no empirical claim that a given trained network satisfies the full rational comparison theorem. A finite input grid, approximate classifications, variable tolerance, expected cost under a distribution and bitwise agreement with a floating-point implementation all pose separate problems.
+
+\subt{Reproduction and review status}
+Run \texttt{sh VERIFY.sh --theory} for the geometric checks and archived counts. Run \texttt{sh VERIFY.sh} to regenerate the classifier evidence too. The accompanying README describes the environment and inherited files. This preprint was prepared with AI assistance. External proof review and a literature-based priority assessment remain pending.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{previous} G. M. N. Guimar\~aes. \emph{Decision boundaries under linear compression}, version 1.0.0, 2026. \href{https://doi.org/10.5281/zenodo.25728913}{doi:10.5281/zenodo.25728913}. See p.~2 and the \href{https://github.com/gabrielguimaraessani/decision-boundaries-linear-compression/tree/v1.0.0}{versioned supplement}, especially the rigidity proof and the rank checker.
+\bibitem{affine} V. Vla\v{c}i\'c and H. B\"olcskei. \emph{Affine symmetries and neural network identifiability}. \href{https://arxiv.org/abs/2006.11727}{arXiv:2006.11727}.
+\bibitem{digits} E. Alpaydin and C. Kaynak. \emph{Optical Recognition of Handwritten Digits}. UCI Machine Learning Repository, 1998. \href{https://doi.org/10.24432/C50P49}{doi:10.24432/C50P49}. Data accessed with \href{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html}{scikit-learn's Digits loader}.
+\end{thebibliography}
+\endgroup
+\end{document}

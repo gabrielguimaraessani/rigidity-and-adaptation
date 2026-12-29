@@ -1,0 +1,7 @@
+# Keep the archive byte-for-byte intact on checkout, including text files.
+* -text
+*.pdf binary
+*.png binary
+*.zip binary
+*.npz binary
+*.bin binary

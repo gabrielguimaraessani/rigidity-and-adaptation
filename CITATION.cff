@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the paper, code or data."
+type: software
+title: "Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers"
+version: "1.0.0"
+date-released: 2026-12-29
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/rigidity-and-adaptation"
+url: "https://github.com/gabrielguimaraessani/rigidity-and-adaptation"
+keywords:
+  - "adaptive measurements"
+  - "rational classifiers"
+  - "decision trees"
+  - "algebraic rigidity"
+abstract: "An exact classifier can be inexpensive to observe and expensive to represent in a restricted comparison language. We study signs of sums of univariate rational functions of affine forms on an open ball. A separation argument for complex poles gives an exact worst-case rank for adaptive affine queries. For a second model, a finite comparison tree, we classify tests whose cleared numerator contains the decision polynomial. The argument uses independence of triples, connectivity of pole intersections and, for a zero constant term, a condition at infinity. The classification permits arbitrarily wide tests with polynomial parts. An explicit family has adaptive rank three and requires a test with n rational directions for arbitrarily large n."
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  title: "Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers"
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Mathematics preprint, version 1.0.0."
+  url: "https://github.com/gabrielguimaraessani/rigidity-and-adaptation/tree/v1.0.0"
+references:
+  - type: unpublished
+    authors:
+      - family-names: "Guimarães"
+        given-names: "Gabriel Magalhães Nunes"
+    title: "Decision boundaries under linear compression"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25728913"
+  - type: data
+    authors:
+      - family-names: "Alpaydin"
+        given-names: "E."
+      - family-names: "Kaynak"
+        given-names: "C."
+    title: "Optical Recognition of Handwritten Digits"
+    year: 1998
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C50P49"
