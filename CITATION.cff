@@ -17,6 +17,17 @@ keywords:
   - "decision trees"
   - "algebraic rigidity"
 abstract: "An exact classifier can be inexpensive to observe and expensive to represent in a restricted comparison language. We study signs of sums of univariate rational functions of affine forms on an open ball. A separation argument for complex poles gives an exact worst-case rank for adaptive affine queries. For a second model, a finite comparison tree, we classify tests whose cleared numerator contains the decision polynomial. The argument uses independence of triples, connectivity of pole intersections and, for a zero constant term, a condition at infinity. The classification permits arbitrarily wide tests with polynomial parts. An explicit family has adaptive rank three and requires a test with n rational directions for arbitrarily large n."
+doi: "10.5281/zenodo.25763421"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25763421"
+    description: "Version DOI for release v1.0.0 on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25763420"
+    description: "Concept DOI representing all versions on Zenodo"
+  - type: url
+    value: "https://zenodo.org/records/25763421"
+    description: "Zenodo record for release v1.0.0"
 preferred-citation:
   type: unpublished
   authors:
@@ -28,7 +39,8 @@ preferred-citation:
   version: "1.0.0"
   license: CC-BY-4.0
   notes: "Mathematics preprint, version 1.0.0."
-  url: "https://github.com/gabrielguimaraessani/rigidity-and-adaptation/tree/v1.0.0"
+  url: "https://doi.org/10.5281/zenodo.25763421"
+  doi: "10.5281/zenodo.25763421"
 references:
   - type: unpublished
     authors:

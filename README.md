@@ -4,6 +4,12 @@
 
 Preprint, version 1.0.0. Read [main.pdf](main.pdf) and the complete [LaTeX source](main.tex). Independent mathematical review of this preprint is pending. No priority claim or journal acceptance is asserted. This work is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25763421.svg)](https://doi.org/10.5281/zenodo.25763421)
+
+- **Version DOI (v1.0.0):** [10.5281/zenodo.25763421](https://doi.org/10.5281/zenodo.25763421)
+- **Concept DOI (all versions):** [10.5281/zenodo.25763420](https://doi.org/10.5281/zenodo.25763420)
+- **Zenodo record:** [https://zenodo.org/records/25763421](https://zenodo.org/records/25763421)
+
 Verify the release files with `sha256sum -c SHA256SUMS`.
 
 ## The question
@@ -76,7 +82,7 @@ The earlier release is credited to Gabriel Magalhães Nunes Guimarães under CC 
 
 Please cite this preprint as:
 
-> Gabriel Magalhães Nunes Guimarães. *Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers*. Preprint, version 1.0.0, 29 December 2026. https://github.com/gabrielguimaraessani/rigidity-and-adaptation
+> Gabriel Magalhães Nunes Guimarães. *Algebraic Rigidity and Adaptive Information Complexity of Rational Classifiers*. Preprint, version 1.0.0, 29 December 2026. https://doi.org/10.5281/zenodo.25763421
 
 Machine-readable citations are available in [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib).
 
